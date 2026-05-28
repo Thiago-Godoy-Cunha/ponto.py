@@ -1,4 +1,6 @@
 import re
+import os.path
+import getpass
 from datetime import datetime, timedelta
 from scrapper import getToday, getDeficitHours
 
@@ -119,6 +121,14 @@ def suggest_exit_time():
     print("-" * 40)
 
 
+def loginEasyMOB():
+    with open ('.env.EMOB', 'w') as file:
+        file.write("empresa=" + input("Digite sua empresa do EasyMOB\n") + '\n' + "login=" + input("Digite seu login do EasyMOB\n") + '\n' + "senha=" + getpass.getpass("Digite sua senha do EasyMOB\n"))
+
+def loginPortalRH():
+    with open ('.env.PRH', 'w') as file:
+        file.write("login=" + input("Digite seu login do PortalRH\n") + '\n' + "senha=" + getpass.getpass("Digite sua senha do PortalRH\n"))
+
 def menu():
     while True:
         print("\n========================================")
@@ -135,8 +145,12 @@ def menu():
         if choice == "1":
             calculate_hours()
         elif choice == "2":
+            if not os.path.isfile('.env.EMOB'):
+                loginEasyMOB()
             getToday()
         elif choice == "3":
+            if not os.path.isfile('.env.PRH'):
+                loginPortalRH()
             getDeficitHours()
         elif choice == "4":
             suggest_exit_time()

@@ -4,16 +4,14 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import os
-from dotenv import load_dotenv
+from dotenv import load_dotenv, dotenv_values
 from datetime import datetime, timedelta
-import getpass
 
 def enterEasyMOB():
-   load_dotenv()
-
-   login = input("Digite seu login do EasyMOB\n")
-   senha = getpass.getpass("Digite sua senha do EasyMOB\n")
-   empresa = os.getenv('empresa')
+   config_env = dotenv_values(".env.EMOB")
+   login = config_env["login"]
+   senha = config_env["senha"]
+   empresa = config_env["empresa"]
 
    driver = webdriver.Chrome()
    driver.get("https://easymob.metadados.com.br/Account/LoginColaborador")
@@ -70,8 +68,9 @@ def getToday():
    driver.quit()
    # return horarios
 def getDeficitHours():
-   login = input("Digite seu login do PortalRH\n")
-   senha = input("Digite sua senha do PortalRH\n")
+   config_env = dotenv_values(".env.PRH")
+   login = config_env["login"]
+   senha = config_env["senha"]
 
    driver = webdriver.Chrome()
    driver.get("https://portalrh.gvdasa.com.br/portalrh/Colaboracao/espelhodoponto")
