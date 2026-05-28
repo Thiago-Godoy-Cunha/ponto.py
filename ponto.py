@@ -1,6 +1,6 @@
 import re
 from datetime import datetime, timedelta
-from scrapper import getToday
+from scrapper import getToday, getDeficitHours
 
 
 def parse_time(t):
@@ -124,7 +124,8 @@ def menu():
         print("========================================")
         print("  1. Calcular horas trabalhadas")
         print("  2. Buscar horas trabalhadas automaticamente")
-        print("  3. Sugerir horário de saída")
+        print("  3. Buscar saldo de horas")
+        print("  4. Sugerir horário de saída")
         print("  0. Sair")
         print("----------------------------------------")
         choice = input("Escolha uma opção: ").strip()
@@ -134,6 +135,8 @@ def menu():
         elif choice == "2":
             getToday()
         elif choice == "3":
+            getDeficitHours()
+        elif choice == "4":
             suggest_exit_time()
         elif choice == "0":
             print("Encerrando o programa. Até logo!")

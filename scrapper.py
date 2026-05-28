@@ -7,13 +7,11 @@ import os
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
 
-def enterMarcacoes():
+def enterEasyMOB():
    load_dotenv()
 
-   login = input("Digite seu login do EasyMOB\n")
-   senha = input("Digite sua senha do EasyMOB\n")
-   # login = os.getenv('login')
-   # senha = os.getenv('senha')
+   login = os.getenv('login')
+   senha = os.getenv('senha')
    empresa = os.getenv('empresa')
 
    driver = webdriver.Chrome()
@@ -28,7 +26,7 @@ def enterMarcacoes():
    return driver
 
 def getLastMonth():
-   driver = enterMarcacoes()
+   driver = enterEasyMOB()
    dias = [{
       "dia": "",
       "horarios": []
@@ -54,7 +52,7 @@ def getLastMonth():
    driver.quit()
 
 def getToday():
-   driver = enterMarcacoes()
+   driver = enterEasyMOB()
    dia = datetime.now().strftime("%d/%m/%Y")
    hojeElements = WebDriverWait(driver, 5).until(EC.presence_of_all_elements_located((By.XPATH, f"//tr/td[contains(text(), '{dia}')]/..")))
    
@@ -70,3 +68,28 @@ def getToday():
    
    driver.quit()
    # return horarios
+def getDeficitHours():
+   login = input("Digite seu login do PortalRH\n")
+   senha = input("Digite sua senha do PortalRH\n")
+   # login = os.getenv('login')
+   # senha = os.getenv('senha')
+
+   driver = webdriver.Chrome()
+   driver.get("https://portalrh.gvdasa.com.br/portalrh/Colaboracao/espelhodoponto")
+
+   driver.find_element(By.ID, "usuario").send_keys(login)
+   driver.find_element(By.ID, "senha").send_keys(senha)
+   driver.find_element(By.ID, "btnLogin").click()
+   
+   WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.ID, "select2-Periodos-container")))
+   if driver.find_element(By.ID, "select2-Periodos-container").text.split('/')[1] != datetime.now().strftime("%m"):
+      driver.find_element(By.ID, "select2-Periodos-container").click()
+      WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, f"//li[contains(text(), '01/{datetime.now().strftime('%m')}')]")))
+      driver.find_element(By.XPATH, f"//li[contains(text(), '01/{datetime.now().strftime('%m')}')]").click()
+
+   WebDriverWait(driver, 5).until(EC.presence_of_element_located((By.XPATH, f"//span[contains(text(), 'Saldo Atual')]")))
+   print("Seu saldo atual é de " + driver.find_element(By.XPATH, "//div/div/span[contains(text(), 'Saldo Atual')]/../../div[last()]").text + " horas")
+
+   driver.quit()
+   
+# def enterPortalRH():
